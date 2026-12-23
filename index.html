@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Help pick the look of The Blackout Bible</title>
+<meta name="description" content="Six possible looks for a Bible memorization app. Swipe through, rate each one, and pick your favourite. About three minutes.">
+<meta property="og:title" content="Help pick the look of The Blackout Bible">
+<meta property="og:description" content="Six possible looks. Swipe through, rate each, pick a favourite. About three minutes.">
+<meta property="og:image" content="https://mrnickanderson1992.github.io/blackout-bible-survey/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<style>
+  :root {
+    --ink: #111113; --muted: #5B5B63; --line: #E6E6EA; --soft: #F4F4F6; --page: #FFFFFF;
+    --accent: #111113; --radius: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+    color: var(--ink); background: var(--page);
+    -webkit-text-size-adjust: 100%;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible, .shot:focus-visible { outline: 3px solid #1F6FEB; outline-offset: 2px; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom)); }
+  .top { display: flex; align-items: center; gap: 12px; height: 44px; margin-bottom: 8px; }
+  .back { width: 44px; height: 44px; border-radius: 22px; border: 0; background: var(--soft); display: grid; place-items: center; cursor: pointer; flex: none; }
+  .back[hidden] { display: none; }
+  .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--soft); overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--ink); border-radius: 3px; transition: width .3s ease; }
+  .step-count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.5px; margin: 16px 0 12px; }
+  h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.4px; margin: 8px 0 6px; }
+  h3 { font-size: 17px; margin: 28px 0 12px; }
+  p { font-size: 17px; line-height: 1.5; margin: 0 0 12px; color: #2A2A30; }
+  .lede { color: var(--muted); }
+  .mark { display: inline-flex; flex-direction: column; gap: 4px; width: 44px; height: 44px; padding: 12px 10px; border-radius: 12px; background: #0B0B0C; margin-top: 8px; }
+  .mark i { display: block; height: 4px; border-radius: 2px; background: #F3EEE4; }
+  .mark i:nth-child(2) { background: #E10600; }
+  .mark i:nth-child(3) { width: 60%; }
+  .steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  .steps li { display: flex; gap: 12px; align-items: center; font-size: 16px; color: #2A2A30; }
+  .steps b { width: 28px; height: 28px; border-radius: 14px; background: var(--soft); display: grid; place-items: center; font-size: 14px; flex: none; }
+  .carousel { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 18px -20px 0; padding: 4px 20px 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .carousel::-webkit-scrollbar { display: none; }
+  .slide { flex: none; width: min(60vw, 240px); scroll-snap-align: center; display: flex; flex-direction: column; gap: 8px; }
+  .shot { display: block; width: 100%; aspect-ratio: 390 / 844; border-radius: 26px; overflow: hidden; border: 0; padding: 0; background: var(--soft); box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.12); cursor: zoom-in; }
+  .shot img { width: 100%; height: 100%; display: block; }
+  .cap { font-size: 14px; color: var(--muted); text-align: center; }
+  .hint { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+  .choices { display: grid; gap: 10px; margin-top: 4px; }
+  .choice { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--page); text-align: left; font-size: 17px; cursor: pointer; }
+  .choice .dot { width: 22px; height: 22px; border-radius: 11px; border: 2px solid #C7C7CC; flex: none; display: grid; place-items: center; }
+  .choice[aria-checked="true"] { border-color: var(--ink); background: var(--soft); }
+  .choice[aria-checked="true"] .dot { border-color: var(--ink); background: var(--ink); }
+  .choice[aria-checked="true"] .dot::after { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #fff; }
+  textarea, input[type=text] { width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; font: 400 17px/1.45 inherit; font-family: inherit; color: var(--ink); background: var(--page); }
+  textarea { min-height: 96px; resize: vertical; }
+  label.field { display: block; font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+  .favs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+  .fav { border: 2px solid transparent; border-radius: 22px; padding: 8px 8px 12px; background: var(--soft); cursor: pointer; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .fav img { width: 100%; aspect-ratio: 390 / 600; object-fit: cover; object-position: top; border-radius: 16px; display: block; }
+  .fav span { font-size: 15px; font-weight: 600; padding: 0 4px; }
+  .fav[aria-checked="true"] { border-color: var(--ink); background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); }
+  .dock-in { max-width: 520px; margin: 0 auto; }
+  .primary { width: 100%; height: 54px; border-radius: 27px; border: 0; background: var(--accent); color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .primary:disabled { background: #C7C7CC; cursor: default; }
+  .note { font-size: 14px; color: var(--muted); text-align: center; margin: 8px 0 0; min-height: 20px; }
+  .err { color: #A3150F; }
+  dialog { border: 0; padding: 0; background: #000; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; }
+  dialog::backdrop { background: #000; }
+  .viewer { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .viewer img { max-width: 100%; max-height: calc(100% - 120px); border-radius: 20px; }
+  .vbtn { position: absolute; width: 48px; height: 48px; border-radius: 24px; border: 0; background: rgba(28,28,30,.82); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.25); display: grid; place-items: center; cursor: pointer; }
+  .vclose { top: max(14px, env(safe-area-inset-top)); right: 14px; }
+  .vprev { left: 10px; top: 50%; transform: translateY(-50%); }
+  .vnext { right: 10px; top: 50%; transform: translateY(-50%); }
+  .vcap { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: #fff; font-size: 15px; }
+  .thanks { text-align: center; padding-top: 18vh; }
+  .thanks .tick { width: 72px; height: 72px; border-radius: 36px; background: var(--ink); color: #fff; display: grid; place-items: center; margin: 0 auto 8px; }
+  .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 15px; cursor: pointer; padding: 12px; }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } .carousel { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button class="back" id="back" type="button" aria-label="Back" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="bar" aria-hidden="true"><i id="barFill" style="width:0%"></i></div>
+    <span class="step-count" id="stepCount"></span>
+  </div>
+  <main id="main" aria-live="polite"></main>
+</div>
+
+<div class="dock" id="dock">
+  <div class="dock-in">
+    <button class="primary" id="next" type="button">Start</button>
+    <p class="note" id="note"></p>
+  </div>
+</div>
+
+<dialog id="viewer" aria-label="Screen, full size">
+  <div class="viewer">
+    <img id="vimg" alt="">
+    <button class="vbtn vclose" id="vclose" type="button" aria-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="vbtn vprev" id="vprev" type="button" aria-label="Previous screen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="vbtn vnext" id="vnext" type="button" aria-label="Next screen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div class="vcap" id="vcap"></div>
+  </div>
+</dialog>
+
+<script>
+// Where votes are sent: the Google Apps Script web app that writes to the results sheet.
+const ENDPOINT = '';
+
+const OPTIONS = [
+  { id: 'A', name: 'Marker', line: 'Clean and bright, like a study Bible marked up with a black felt-tip pen.' },
+  { id: 'B', name: 'Memory cards', line: 'Dark, with each passage on its own card, like a pack of memory verse cards.' },
+  { id: 'C', name: 'Pocket Testament', line: 'Dark and warm, like a leather Bible with a gold edge and a red ribbon marker.' },
+  { id: 'D', name: 'Red Letter', line: 'Bold red and black with big headline letters, made soft and rounded.' },
+  { id: 'E', name: 'Standard iPhone', line: 'A familiar dark iPhone app, like Apple’s own apps, with red touches.' },
+  { id: 'F', name: 'Poster', line: 'Big red bands, tall poster-style letters and square edges, like a printed poster.' },
+];
+const SCREENS = [
+  ['Today', 'Today: what to work on next'],
+  ['Practice', 'Practicing a passage'],
+  ['Bible', 'The Bible, with a prayer reminder'],
+  ['Drills', 'Drills: saying passages from memory'],
+  ['Progress', 'Your progress'],
+  ['Iron', 'Friends and leaderboard'],
+  ['You', 'Settings'],
+];
+const RATINGS = [
+  [5, 'Love it'], [4, 'Like it'], [3, 'It’s okay'], [2, 'Not really'], [1, 'Not for me'],
+];
+
+const KEY = 'bb-look-survey-v1';
+const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } })();
+const shuffle = (list) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const state = saved && saved.order ? saved : {
+  id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+  order: shuffle(OPTIONS.map((o) => o.id)),
+  ratings: {}, comments: {}, favourite: '', why: '', name: '', step: 0, sent: false,
+};
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const byId = (id) => OPTIONS.find((o) => o.id === id);
+const TOTAL = 1 + OPTIONS.length + 1; // intro, each look, favourite
+
+const main = document.getElementById('main');
+const next = document.getElementById('next');
+const back = document.getElementById('back');
+const note = document.getElementById('note');
+const dock = document.getElementById('dock');
+const el = (tag, props = {}, kids = []) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'text') n.textContent = v; else if (k === 'class') n.className = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const kid of [].concat(kids)) if (kid) n.append(kid);
+  return n;
+};
+
+function radioGroup(label, items, value, onPick, cls) {
+  const group = el('div', { class: cls, role: 'radiogroup', 'aria-label': label });
+  const buttons = items.map(([val, content]) => {
+    const b = el('button', { type: 'button', role: 'radio', class: cls === 'favs' ? 'fav' : 'choice', 'aria-checked': String(val === value), tabindex: val === value || (!value && val === items[0][0]) ? '0' : '-1' });
+    if (typeof content === 'string') { b.append(el('span', { class: 'dot', 'aria-hidden': 'true' }), el('span', { text: content })); } else b.append(...content);
+    b.addEventListener('click', () => { buttons.forEach((x) => { x.setAttribute('aria-checked', 'false'); x.tabIndex = -1; }); b.setAttribute('aria-checked', 'true'); b.tabIndex = 0; onPick(val); });
+    b.addEventListener('keydown', (e) => {
+      const i = buttons.indexOf(b); let j = -1;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % buttons.length;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + buttons.length) % buttons.length;
+      if (j >= 0) { e.preventDefault(); buttons[j].focus(); buttons[j].click(); }
+    });
+    return b;
+  });
+  group.append(...buttons);
+  return group;
+}
+
+function render() {
+  const s = state.step;
+  main.replaceChildren();
+  note.textContent = ''; note.classList.remove('err');
+  back.hidden = s === 0 || state.sent;
+  dock.hidden = false;
+  document.getElementById('barFill').style.width = (state.sent ? 100 : Math.round((s / TOTAL) * 100)) + '%';
+  document.getElementById('stepCount').textContent = s > 0 && s <= OPTIONS.length && !state.sent ? `${s} of ${OPTIONS.length}` : '';
+
+  if (state.sent) return renderThanks();
+  if (s === 0) return renderIntro();
+  if (s <= OPTIONS.length) return renderLook(byId(state.order[s - 1]));
+  return renderFavourite();
+}
+
+function renderIntro() {
+  main.append(
+    el('span', { class: 'mark', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]),
+    el('h1', { text: 'Help pick the look of The Blackout Bible' }),
+    el('p', { text: 'The Blackout Bible is an app for memorizing Scripture. You read a passage aloud and black out one word at a time until you can say the whole thing from memory.' }),
+    el('p', { class: 'lede', text: 'There are six possible looks for it. Which one would you most want on your phone? It takes about three minutes.' }),
+    el('ol', { class: 'steps' }, [
+      el('li', {}, [el('b', { text: '1' }), el('span', { text: 'Swipe through each look’s screens' })]),
+      el('li', {}, [el('b', { text: '2' }), el('span', { text: 'Say how much you like it' })]),
+      el('li', {}, [el('b', { text: '3' }), el('span', { text: 'Pick your favourite at the end' })]),
+    ]),
+  );
+  next.textContent = 'Start';
+  next.disabled = false;
+}
+
+function renderLook(opt) {
+  main.append(el('h2', { text: opt.name }), el('p', { class: 'lede', text: opt.line }));
+  const track = el('div', { class: 'carousel', role: 'list', 'aria-label': `${opt.name}: seven screens` });
+  SCREENS.forEach(([file, cap], i) => {
+    const img = el('img', { src: `screens/${opt.id}-${file}.png`, alt: `${opt.name}, ${cap}`, loading: i < 2 ? 'eager' : 'lazy', decoding: 'async', width: '390', height: '844' });
+    const shot = el('button', { type: 'button', class: 'shot', 'aria-label': `See ${cap} full size`, onclick: () => openViewer(opt, i) }, [img]);
+    track.append(el('div', { class: 'slide', role: 'listitem' }, [shot, el('span', { class: 'cap', text: cap })]));
+  });
+  main.append(track, el('p', { class: 'hint', text: 'Swipe sideways to see all seven screens. Tap one to see it bigger.' }));
+
+  main.append(el('h3', { text: `How much do you like ${opt.name}?` }));
+  main.append(radioGroup(`How much do you like ${opt.name}?`, RATINGS, state.ratings[opt.id], (v) => { state.ratings[opt.id] = v; persist(); next.disabled = false; }, 'choices'));
+
+  const ta = el('textarea', { id: 'c' + opt.id, placeholder: 'What do you like or dislike about it?' });
+  ta.value = state.comments[opt.id] || '';
+  ta.addEventListener('input', () => { state.comments[opt.id] = ta.value.slice(0, 1000); persist(); });
+  main.append(el('label', { class: 'field', for: 'c' + opt.id, text: 'Anything to add? (optional)' }), ta);
+
+  next.textContent = state.step === OPTIONS.length ? 'Next: pick a favourite' : 'Next look';
+  next.disabled = !state.ratings[opt.id];
+  if (next.disabled) note.textContent = 'Choose how much you like it to go on.';
+}
+
+function renderFavourite() {
+  main.append(el('h2', { text: 'Which one is your favourite?' }), el('p', { class: 'lede', text: 'If the app could only look one way, which should it be?' }));
+  const items = state.order.map((id) => {
+    const o = byId(id);
+    return [id, [el('img', { src: `screens/${id}-Today.png`, alt: '', loading: 'lazy' }), el('span', { text: o.name })]];
+  });
+  main.append(radioGroup('Your favourite look', items, state.favourite, (v) => { state.favourite = v; persist(); next.disabled = false; note.textContent = ''; }, 'favs'));
+
+  const why = el('textarea', { id: 'why', placeholder: 'For example: the cards in one, with the colours of another' });
+  why.value = state.why || '';
+  why.addEventListener('input', () => { state.why = why.value.slice(0, 1000); persist(); });
+  const name = el('input', { type: 'text', id: 'name', autocomplete: 'name', placeholder: 'So Nick knows who said what' });
+  name.value = state.name || '';
+  name.addEventListener('input', () => { state.name = name.value.slice(0, 80); persist(); });
+  main.append(
+    el('label', { class: 'field', for: 'why', text: 'Why that one, or anything you would mix and match? (optional)' }), why,
+    el('label', { class: 'field', for: 'name', text: 'Your name (optional)' }), name,
+  );
+  next.textContent = 'Send my answers';
+  next.disabled = !state.favourite;
+  if (next.disabled) note.textContent = 'Pick one to send your answers.';
+}
+
+function renderThanks() {
+  dock.hidden = true;
+  main.append(el('div', { class: 'thanks' }, [
+    el('div', { class: 'tick', 'aria-hidden': 'true', html: '' }),
+    el('h2', { text: 'Thank you' }),
+    el('p', { class: 'lede', text: 'Your answers are in. They help decide how the app will look.' }),
+    el('button', { type: 'button', class: 'linkbtn', text: 'Change my answers', onclick: () => { state.sent = false; state.step = 1; persist(); render(); window.scrollTo(0, 0); } }),
+  ]));
+  main.querySelector('.tick').innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+}
+
+async function send() {
+  if (!ENDPOINT) { note.textContent = 'Voting isn’t open yet. Please try again a little later.'; note.classList.add('err'); return; }
+  next.disabled = true; next.textContent = 'Sending…'; note.textContent = '';
+  const payload = {
+    id: state.id, name: state.name.trim(), favourite: state.favourite, why: state.why.trim(),
+    order: state.order.join(''), ratings: state.ratings, comments: state.comments,
+    device: (navigator.userAgent || '').slice(0, 200),
+  };
+  try {
+    // text/plain keeps this a simple request, which Apps Script accepts from any site.
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    state.sent = true; persist(); render(); window.scrollTo(0, 0);
+  } catch (e) {
+    next.disabled = false; next.textContent = 'Send my answers';
+    note.textContent = 'That didn’t send. Check your connection and try again.'; note.classList.add('err');
+  }
+}
+
+next.addEventListener('click', () => {
+  if (state.step === TOTAL - 1) return send();
+  state.step += 1; persist(); render(); window.scrollTo(0, 0);
+});
+back.addEventListener('click', () => { if (state.step > 0) { state.step -= 1; persist(); render(); window.scrollTo(0, 0); } });
+
+// Full-size viewer
+const viewer = document.getElementById('viewer');
+let vOpt = null, vIndex = 0;
+function showShot() {
+  const [file, cap] = SCREENS[vIndex];
+  document.getElementById('vimg').src = `screens/${vOpt.id}-${file}.png`;
+  document.getElementById('vimg').alt = `${vOpt.name}, ${cap}`;
+  document.getElementById('vcap').textContent = `${cap}  (${vIndex + 1} of ${SCREENS.length})`;
+}
+function openViewer(opt, i) { vOpt = opt; vIndex = i; showShot(); viewer.showModal(); }
+document.getElementById('vclose').addEventListener('click', () => viewer.close());
+document.getElementById('vprev').addEventListener('click', () => { vIndex = (vIndex - 1 + SCREENS.length) % SCREENS.length; showShot(); });
+document.getElementById('vnext').addEventListener('click', () => { vIndex = (vIndex + 1) % SCREENS.length; showShot(); });
+viewer.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') document.getElementById('vnext').click();
+  if (e.key === 'ArrowLeft') document.getElementById('vprev').click();
+});
+let touchX = null;
+viewer.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+viewer.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 50) document.getElementById(dx < 0 ? 'vnext' : 'vprev').click();
+});
+
+render();
+</script>
+</body>
+</html>
